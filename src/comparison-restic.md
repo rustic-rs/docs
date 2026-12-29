@@ -1,7 +1,7 @@
 # Comparison between `rustic` and `restic`
 
 Note that we regularly update this document to compare the latest versions of
-rustic and restic. Currently, we compare restic 0.19.1 with rustic 0.12.0.
+rustic and restic. Currently, we compare restic 0.20.0 with rustic 0.12.1.
 
 ## General differences
 
@@ -10,7 +10,7 @@ rustic and restic. Currently, we compare restic 0.19.1 with rustic 0.12.0.
 | programming language  | Go                        | Rust                                                   |
 | development philosopy | conservative with changes | moving fast, add new features early                    |
 | configuration         | opinionated, few choices  | offers many choices to users; reasonable defaults      |
-| test coverage         | ✅                        | ✅ (65% in rustic_core)                                |
+| test coverage         | ✅                        | ✅ (70% in rustic_core)                                |
 | available as library  | ❌                        | ✅ [rustic_core](https://crates.io/crates/rustic_core) |
 
 ## Core features introduced by rustic
@@ -28,7 +28,7 @@ introduced by rustic. Some have been already adopted by restic.
 | lock-free                           | ❌                                    | ✅ (lock-free operations, two-phase pruning)        |
 | remote sources (e.g. S3)            | ❌                                    | ✅                                                  |
 | in-place restore                    | ✅                                    | ✅                                                  |
-| config profile support              | ❌ (wrapper tools available)          | ✅                                                  |
+| config profile support              | ❌ (wrapper tools available)          | ✅ (also as templates `.jj2`)                       |
 | hooks                               | ❌                                    | ✅ (at many points, configurable in config profile) |
 | additional snapshot information     | (✅) (partly added)                   | ✅ (see below for details)                          |
 | in-repo config                      | ❌                                    | ✅ (see below for details)                          |
@@ -51,6 +51,7 @@ introduced by rustic. Some have been already adopted by restic.
 | allow to log to file                | ❌                                    | ✅                                                  |
 | log verbosity                       | `-v` or `--quiet`                     | `--log-level-*`                                     |
 | telemetry support                   | ❌                                    | ✅ (for `backup`, Prometheus and OpenTelemetry)     |
+| customizable output                 | ❌                                    | ✅ (for most commands)                              |
 | integrated interactive mode (TUI)   | ❌                                    | ✅                                                  |
 
 ## Supported storage backends
